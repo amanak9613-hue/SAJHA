@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#DDE3E8"/>
+  <title>SAJHA — Your neighbourhood marketplace</title>
+  <link rel="icon" href="/icon.svg"/>
+  <script>
+    // Set the saved scheme before the stylesheet or React paints.
+    let initialTheme = 'light'
+    try {
+      if (localStorage.getItem('sajha-theme') === 'dark') initialTheme = 'dark'
+    } catch {}
+    document.documentElement.dataset.theme = initialTheme
+    document.documentElement.style.colorScheme = initialTheme
+    if (initialTheme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#252329'
+  </script>
+</head>
+<body><div id="root"></div><script type="module" src="/src/app.jsx"></script></body>
+</html>

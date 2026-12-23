@@ -1,0 +1,35 @@
+name: sajha-postgres
+services:
+  db:
+    image: postgis/postgis:17-3.7
+    environment:
+      POSTGRES_USER: sajha_local
+      POSTGRES_DB: sajha_demo
+      POSTGRES_PASSWORD: ${SAJHA_PG_PASSWORD:?Use the SAJHA PostgreSQL launcher}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sajha_local -d sajha_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    build:
+      context: .
+      dockerfile: Postgres.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5206:5206"
+    environment:
+      SAJHA_DEMO: "1"
+      SAJHA_DATA: /opt/sajha/instance
+      DB_ENGINE: postgresql
+      DATABASE_URL: postgresql://sajha_local:${SAJHA_PG_PASSWORD}@db:5432/sajha_demo
+      JWT_SECRET: ${SAJHA_PG_JWT:?Use the SAJHA PostgreSQL launcher}
+    volumes:
+      - photos:/opt/sajha/instance
+volumes:
+  data:
+  photos:

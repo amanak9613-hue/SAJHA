@@ -1,0 +1,11 @@
+**
+!requirements-postgres.txt
+!server/
+!server/*.py
+!server/postgres.sql
+!dist/
+!dist/**
+!app.py
+!test_sajha.py
+!test_postgres.py
+server/__pycache__/
